@@ -1,0 +1,507 @@
+/* =========================================
+   1. VARIABLES Y TEMAS (UX FOCUS)
+   ========================================= */
+:root {
+  /* Modo Oscuro (Predeterminado) */
+  --bg-color: #0d0d0d;
+  --card-bg: #1a1a1a;
+  --nav-bg: rgba(0, 0, 0, 0.8);
+  --text-main: #ffffff;
+  --text-dim: #a0a0a0;
+  --border: #2a2a2a;
+  --input-bg: #050505;
+  
+  /* Colores de Acción */
+  --accent: #f1c40f;        /* Dorado Cine */
+  --accent-hover: #d4ac0d;
+  --success: #27ae60;
+  --danger: #e74c3c;
+  --blue: #3498db;
+  
+  /* Sombras y Bordes */
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --radius: 12px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- CLASE MODO CLARO --- */
+body.light-mode {
+  --bg-color: #f8f9fa;
+  --card-bg: #ffffff;
+  --nav-bg: rgba(255, 255, 255, 0.9);
+  --text-main: #1a1a1a;
+  --text-dim: #666666;
+  --border: #e0e0e0;
+  --input-bg: #ffffff;
+  --shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================
+   2. ESTILOS BASE Y RESET
+   ========================================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  line-height: 1.6;
+  transition: background-color 0.4s ease;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  transition: var(--transition);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  background: var(--card-bg);
+  color: var(--text-main);
+}
+
+button:hover {
+  border-color: var(--accent);
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+  width: 100%;
+  text-align: left;
+}
+
+.input-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-left: 2px;
+}
+
+.input-group input {
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--input-bg);
+  color: var(--text-main);
+  font-size: 1rem;
+  transition: var(--transition);
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: var(--accent);
+  background-color: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 0 8px rgba(241, 196, 15, 0.15);
+}
+
+/* =========================================
+   3. NAVBAR PROFESIONAL
+   ========================================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 6%;
+  background: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar h2 {
+  color: var(--accent);
+  font-size: 1.5rem;
+  letter-spacing: -0.5px;
+}
+
+.navbar .links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.navbar .links a {
+  color: var(--text-main);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.navbar .links a:hover {
+  color: var(--accent);
+}
+
+.theme-toggle, .logout-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.theme-toggle:hover {
+  background: var(--accent);
+  color: #000;
+  border-color: var(--accent);
+}
+
+.logout-btn {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+.logout-btn:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+/* =========================================
+   4. PÁGINA DE LOGIN
+   ========================================= */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+}
+
+.login-card {
+  background: var(--card-bg);
+  padding: 40px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 400px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.form input {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text-main);
+}
+
+/* =========================================
+   5. BUSCADOR (SEARCH UX)
+   ========================================= */
+.search-container {
+  display: flex;
+  align-items: center;
+
+  background: var(--card-bg);
+  padding: 8px;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  max-width: 500px;
+  width: 100%;
+}
+
+/* INPUT */
+.search-input {
+  border-radius: 50px;
+  width: 100%;
+  margin-top: 30px;
+  margin-bottom: 40px;
+  flex: 1;
+  background: var(--border);
+  border: none;
+  color: var(--text-main);
+  padding: 10px 20px;
+  font-size: 1rem;
+  outline: none;
+}
+
+/* =========================================
+   6. GRID Y TARJETAS
+   ========================================= */
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 30px;
+}
+
+.movie-card {
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.movie-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+
+.movie-card img {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+}
+
+.card-buttons {
+  display: flex;
+  padding: 12px;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.card-buttons .fav-btn {
+  flex: 0 0 45px;
+  height: 40px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: white;
+}
+
+.card-buttons .ver-btn {
+  flex: 1;
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+/* =========================================
+   7. DETALLE DE PELÍCULA (ADMIN UX)
+   ========================================= */
+.detail-wrapper {
+  display: flex;
+  gap: 50px;
+  background: var(--card-bg);
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  align-items: flex-start;
+}
+
+.poster-column { flex: 0 0 350px; }
+.detail-poster {
+  width: 100%;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.info-column { flex: 1; display: flex; flex-direction: column; }
+
+.info-column h2 {
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+  color: var(--accent);
+  line-height: 1.1;
+}
+
+.movie-overview {
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  margin-bottom: 30px;
+}
+
+/* ÁREA DE EDICIÓN */
+.admin-section {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 25px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* El Textarea que pediste con estilo bonito */
+.edit-area {
+  width: 100%;
+  min-height: 180px;
+  background: var(--input-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  resize: vertical;
+  outline: none;
+  transition: var(--transition);
+}
+
+.edit-area:focus {
+  border-color: var(--accent);
+  background-color: rgba(255, 255, 255, 0.05);
+  box-shadow: 0 0 8px rgba(241, 196, 15, 0.15);
+}
+
+.edit-btns-group {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.save-btn { 
+  background: var(--success); 
+  color: white; 
+  border: none; 
+  padding: 10px 25px; 
+  border-radius: 8px; 
+  font-weight: bold;
+}
+
+.cancel-btn { 
+  background: transparent; 
+  color: var(--text-dim); 
+  border: 1px solid var(--border); 
+  padding: 10px 25px; 
+  border-radius: 8px;
+}
+
+.cancel-btn:hover {
+  background: rgba(255,255,255,0.05);
+  color: var(--text-main);
+}
+
+/* Botones de acción principales */
+.action-buttons-container {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+  width: 100%;
+}
+
+.fav-btn-detail { background: var(--accent); color: #000; border: none; padding: 12px 30px; border-radius: 10px; font-weight: bold; flex: 1; }
+.delete-btn-admin { background: transparent; border: 2px solid var(--danger); color: var(--danger); padding: 12px 30px; border-radius: 10px; font-weight: bold; flex: 1; }
+
+.delete-btn-admin:hover { background: var(--danger); color: white; }
+
+/* =========================================
+   8. FOOTER Y RESPONSIVE
+   ========================================= */
+.footer {
+  background: #0f0f0f;
+  color: #fff;
+  padding: 50px 20px 20px;
+  /* Sombra arriba para profundidad */
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.7);
+  position: relative;
+  margin-top: 60px; /* Separación del contenido */
+}
+
+/* Línea glow dorada arriba del footer */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--accent), transparent);
+}
+
+.footer-container {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+}
+
+.footer-left h2 {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.footer-left p {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+.footer-social {
+  margin-top: 15px;
+}
+
+.footer-social a {
+  display: block;
+  margin-bottom: 8px;
+  text-decoration: none;
+  color: #bbb;
+  font-size: 14px;
+  transition: var(--transition);
+}
+
+.footer-social a:hover {
+  color: var(--accent);
+  transform: translateX(5px);
+}
+
+.footer-right img {
+  width: 140px;
+  height: 80px;
+  object-fit: contain;
+  background: #000;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.footer-right img:hover {
+  transform: scale(1.05);
+  border-color: var(--accent);
+}
+
+.footer-copy {
+  text-align: center;
+  margin-top: 30px;
+  font-size: 12px;
+  color: #666;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+/* --- RESPONSIVE FOOTER --- */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-social a:hover {
+    transform: scale(1.1);
+  }
+}
